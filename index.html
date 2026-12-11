@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de Afiliados Busca Voos Viagens | Busca Voos do Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0B3D91;--azul-esc:#07285F;--azul-claro:#E8F0FF;--amarelo:#FFB703;--amarelo-cl:#FFD166;--texto:#14223B;--cinza:#5B6780;--borda:#DCE4F2;--verde:#19A463}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,5.5vw,2.3rem);font-weight:800;text-align:center;text-wrap:balance}
+.sub{text-align:center;color:var(--cinza);max-width:640px;margin:12px auto 32px;text-wrap:balance}
+.btn{display:inline-block;background:var(--amarelo);color:var(--azul-esc);font:800 1.05rem 'Plus Jakarta Sans',sans-serif;padding:16px 30px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(255,183,3,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.demo-tag{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--amarelo);color:var(--azul-esc);text-align:center;font-size:.78rem;font-weight:700;padding:5px 10px}
+/* topo */
+.hero{background:radial-gradient(circle at 80% 0,#1A5BC4 0,transparent 55%),linear-gradient(160deg,var(--azul-esc),var(--azul));color:#fff;padding:64px 0 60px;text-align:center}
+.hero img.logo{width:150px;margin:0 auto 22px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(2rem,8.5vw,3.4rem);font-weight:800;max-width:820px;margin:0 auto;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--amarelo)}
+.hero p{max-width:620px;margin:18px auto 28px;color:#DCE8FF;font-size:1.05rem;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+/* video */
+.player{position:relative;aspect-ratio:16/9;max-width:820px;margin:0 auto;border-radius:20px;background:linear-gradient(135deg,var(--azul-esc),var(--azul));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(11,61,145,.25);overflow:hidden}
+.play{width:78px;height:78px;border-radius:50%;background:var(--amarelo);display:flex;align-items:center;justify-content:center}
+.play:after{content:"";border-left:24px solid var(--azul-esc);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.selo{position:absolute;top:14px;right:14px;background:#fff;color:var(--azul);font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px}
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}
+@media(min-width:720px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:24px;box-shadow:0 4px 16px rgba(11,61,145,.06)}
+.card .ico{font-size:2rem;margin-bottom:8px}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.card p{color:var(--cinza);font-size:.95rem}
+.azul-bg{background:var(--azul-claro)}
+/* ganhos */
+.ganho{text-align:center}
+.ganho .n{font-size:.9rem;font-weight:700;color:var(--azul)}
+.ganho .v{font-size:2.2rem;font-weight:800;color:var(--azul-esc);margin:6px 0}
+.ganho .e{color:var(--cinza);font-size:.9rem}
+.ganho.dest{background:var(--azul);color:#fff;border:0}
+.ganho.dest .n,.ganho.dest .v{color:#fff}.ganho.dest .v{color:var(--amarelo)}.ganho.dest .e{color:#DCE8FF}
+.calc{margin-top:24px;background:var(--azul-esc);color:#fff;border-radius:22px;padding:28px 22px;text-align:center}
+.calc input[type=range]{width:100%;max-width:520px;accent-color:var(--amarelo);margin:18px 0 8px}
+.calc .big{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;color:var(--amarelo)}
+.calc small{display:block;color:#C5D6F5;margin-top:6px}
+.aviso{font-size:.82rem;color:var(--cinza);text-align:center;margin-top:14px}
+/* passos */
+.passos{list-style:none;display:grid;gap:14px;max-width:760px;margin:0 auto}
+.passos li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px}
+.passos b.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--amarelo);color:var(--azul-esc);display:flex;align-items:center;justify-content:center;font-weight:800}
+.passos strong{display:block}.passos span{color:var(--cinza);font-size:.93rem}
+/* whatsapp */
+.zap{max-width:420px;margin:0 auto;background:#E5DDD5;border-radius:20px;padding:20px;border:1px solid var(--borda)}
+.zap .topo{background:#075E54;color:#fff;margin:-20px -20px 16px;padding:12px 18px;border-radius:20px 20px 0 0;font-weight:700;font-size:.9rem}
+.bal{background:#DCF8C6;border-radius:12px 12px 2px 12px;padding:12px 14px;font-size:.95rem;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.1);color:#111}
+.bal small{display:block;text-align:right;color:#667;margin-top:4px}
+.linkex{max-width:420px;margin:14px auto 0;text-align:center;font-size:.88rem;color:var(--cinza);word-break:break-all}
+/* form */
+form{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--borda);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(11,61,145,.08)}
+.row{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.row.dois{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+.campo{margin-bottom:14px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff;color:var(--texto)}
+input:focus,select:focus{outline:3px solid rgba(255,183,3,.45);border-color:var(--amarelo)}
+fieldset{border:0;margin-bottom:14px}legend{font-weight:600;font-size:.9rem;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;background:var(--azul-claro);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:.88rem}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-bottom:12px;font-size:.9rem}
+.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--azul);flex:none}
+form .btn{width:100%;margin-top:6px}
+.resultado{display:none;margin-top:20px;background:#ECFBF3;border:2px solid var(--verde);border-radius:16px;padding:20px;text-align:center}
+.resultado h3{color:#0F7A47;margin-bottom:6px}
+.resultado .cod{display:inline-block;background:var(--azul-esc);color:var(--amarelo);font-weight:800;font-size:1.5rem;padding:8px 20px;border-radius:12px;margin:8px 0}
+.resultado .lk{word-break:break-all;font-size:.85rem;color:var(--cinza)}
+.resultado .demo{display:inline-block;background:var(--amarelo);color:var(--azul-esc);font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px;margin-top:10px}
+/* regulamento */
+.reg{max-width:760px;margin:0 auto;padding-left:22px}
+.reg li{margin-bottom:8px}
+.destaque{max-width:760px;margin:28px auto 0;background:var(--azul-esc);color:#fff;border-radius:20px;padding:26px;border-left:8px solid var(--amarelo)}
+.destaque h3{color:var(--amarelo);font-size:1.3rem;margin-bottom:8px}
+.destaque p{color:#E2ECFF}
+/* faq */
+details{max-width:760px;margin:0 auto 10px;background:#fff;border:1px solid var(--borda);border-radius:14px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--azul);font-size:1.4rem;line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 16px;color:var(--cinza)}
+footer{background:var(--azul-esc);color:#C5D6F5;text-align:center;padding:36px 0;font-size:.88rem}
+footer strong{color:#fff;font-size:1.05rem;display:block;margin-bottom:6px}
+footer a{color:var(--amarelo)}
+</style>
+</head>
+<body>
+<div class="demo-tag">Versão de teste · o cadastro ainda não está ativo</div>
+
+<header class="hero" style="padding-top:78px">
+  <div class="wrap">
+    <img class="logo" src="logo_busca_voos.png" alt="Busca Voos Viagens e Turismo">
+    <h1>Indique viagens e ganhe <em>R$ 250</em> por cada compra</h1>
+    <p>Qualquer pessoa pode participar: sem mínimo de seguidores, morando no Brasil ou em Portugal. Você indica, a nossa equipe atende e você recebe a bonificação.</p>
+    <a class="btn" href="#cadastro">Quero ser afiliado</a>
+    <div class="chips"><span>Sem mínimo de seguidores</span><span>Brasil ou Portugal</span><span>Receba em Pix, euro ou voucher</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Veja como funciona em poucos minutos</h2>
+    <p class="sub">Assista ao vídeo explicativo do programa.</p>
+    <div class="player" role="img" aria-label="Espaço reservado para o vídeo">
+      <span class="selo">Vídeo em breve</span><div class="play"></div>
+    </div>
+  </div>
+</section>
+
+<section class="azul-bg">
+  <div class="wrap">
+    <h2>Para quem é o programa</h2>
+    <p class="sub">Se você conhece alguém que vai viajar, já pode começar.</p>
+    <div class="grid g2">
+      <div class="card"><div class="ico">🙋</div><h3>Pessoas comuns</h3><p>Indique para amigos, família e colegas. Não precisa de experiência nem de empresa.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Influenciadores e criadores</h3><p>Tem audiência? Transforme seu conteúdo em renda. E se tem poucos seguidores, também vale.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Quem mora em Portugal ou no Brasil</h3><p>O programa vale para os dois países, com pagamento em reais ou em euros.</p></div>
+      <div class="card"><div class="ico">✈️</div><h3>Quem vai viajar</h3><p>Quer abater o valor da sua própria passagem? Use a bonificação em voucher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Quanto dá para ganhar</h2>
+    <p class="sub">R$ 250 por cada compra confirmada. Quanto mais indicações, maior a renda extra.</p>
+    <div class="grid g3">
+      <div class="card ganho"><div class="n">1 indicação por mês</div><div class="v">R$ 250</div><div class="e">≈ € 40</div></div>
+      <div class="card ganho dest"><div class="n">3 indicações por mês</div><div class="v">R$ 750</div><div class="e">≈ € 119</div></div>
+      <div class="card ganho"><div class="n">10 indicações por mês</div><div class="v">R$ 2.500</div><div class="e">≈ € 397</div></div>
+    </div>
+    <div class="calc">
+      <strong>Simule o seu ganho</strong><br>
+      <input type="range" id="slider" min="1" max="30" value="4" aria-label="Número de indicações por mês">
+      <div><span id="qtd">4</span> indicações por mês</div>
+      <div class="big" id="valorBRL">R$ 1.000</div>
+      <small id="valorEUR">≈ € 200 por mês</small>
+    </div>
+    <p class="aviso">Conversão em euro apenas como exemplo, a ~ R$ 6,30 por euro. A conversão dos R$ 250 é feita pelo câmbio do dia do pagamento, por isso o valor em euro é aproximado.</p>
+  </div>
+</section>
+
+<section class="azul-bg">
+  <div class="wrap">
+    <h2>3 formas de receber</h2>
+    <p class="sub">Escolha a que for melhor para você.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🇧🇷</div><h3>Em reais, por Pix</h3><p>A bonificação cai direto na sua conta, em reais.</p></div>
+      <div class="card"><div class="ico">🇵🇹</div><h3>Em euros</h3><p>Convertemos os R$ 250 pelo câmbio do dia do pagamento e enviamos em euros para quem mora em Portugal.</p></div>
+      <div class="card"><div class="ico">🎟️</div><h3>Em voucher</h3><p>Use como crédito em passagens e viagens da Busca Voos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona, passo a passo</h2>
+    <p class="sub">Do cadastro até a bonificação no seu bolso.</p>
+    <ol class="passos">
+      <li><b class="num">1</b><div><strong>Preencha o formulário</strong><span>Leva menos de 2 minutos.</span></div></li>
+      <li><b class="num">2</b><div><strong>Análise e envio do seu link e código</strong><span>Você recebe um link exclusivo e um código pessoal, por exemplo JOELMA35.</span></div></li>
+      <li><b class="num">3</b><div><strong>Divulgue</strong><span>Seu indicado chama no WhatsApp com a mensagem "Vim pela indicação de…".</span></div></li>
+      <li><b class="num">4</b><div><strong>A equipe faz a cotação</strong><span>Atendimento completo, sem você precisar fazer nada.</span></div></li>
+      <li><b class="num">5</b><div><strong>O cliente compra</strong><span>Ele escolhe a melhor opção e fecha a passagem.</span></div></li>
+      <li><b class="num">6</b><div><strong>Compra confirmada, você recebe</strong><span>Assim que o cliente efetuar o pagamento da compra, você recebe a bonificação pela forma escolhida.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="azul-bg">
+  <div class="wrap">
+    <h2>Veja como fica o seu link</h2>
+    <p class="sub">Quando alguém clica no seu link, o WhatsApp abre com a mensagem pronta.</p>
+    <div class="zap">
+      <div class="topo">Busca Voos Viagens · WhatsApp</div>
+      <div class="bal">Olá! Vim pela indicação de <b>Pedro Silva (PEDRO10)</b> e quero uma cotação de passagem aérea com a Busca Voos Viagens.<small>10:42 ✓✓</small></div>
+    </div>
+    <p class="linkex">Exemplo de link (teste): https://wa.me/351000000000?text=Olá!%20Vim%20pela%20indicação%20de%20Pedro%20Silva%20(PEDRO10)...</p>
+  </div>
+</section>
+
+<section id="cadastro">
+  <div class="wrap">
+    <h2>Quero ser afiliado</h2>
+    <p class="sub">Preencha o cadastro. Este formulário é apenas um teste: o cadastro ainda não está ativo e nada é enviado.</p>
+    <form id="form" novalidate>
+      <div class="row dois">
+        <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" required autocomplete="given-name"></div>
+        <div class="campo"><label for="sobrenome">Sobrenome</label><input type="text" id="sobrenome" required autocomplete="family-name"></div>
+      </div>
+      <div class="row dois">
+        <div class="campo"><label for="zap">WhatsApp com DDI</label><input type="tel" id="zap" placeholder="+351 000 000 000" required></div>
+        <div class="campo"><label for="email">E-mail</label><input type="email" id="email" required></div>
+      </div>
+      <div class="row dois">
+        <div class="campo"><label for="pais">País onde mora</label>
+          <select id="pais" required><option value="">Selecione</option><option>Brasil</option><option>Portugal</option><option>Outro país</option></select></div>
+        <div class="campo"><label for="cidade">Cidade</label><input type="text" id="cidade" required></div>
+      </div>
+      <div class="row dois">
+        <div class="campo"><label for="insta">Instagram</label><input type="text" id="insta" placeholder="@seuusuario"></div>
+        <div class="campo"><label for="tiktok">TikTok</label><input type="text" id="tiktok" placeholder="@seuusuario"></div>
+      </div>
+      <div class="campo"><label for="outras">Outras redes</label><input type="text" id="outras" placeholder="YouTube, Facebook, blog..."></div>
+      <fieldset><legend>Onde pretende divulgar</legend>
+        <div class="opts">
+          <label><input type="checkbox"> Instagram</label><label><input type="checkbox"> TikTok</label><label><input type="checkbox"> WhatsApp/grupos</label><label><input type="checkbox"> Facebook</label><label><input type="checkbox"> YouTube</label><label><input type="checkbox"> Boca a boca</label><label><input type="checkbox"> Outro</label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="forma">Forma de recebimento preferida</label>
+        <select id="forma"><option>Reais (Pix)</option><option>Euros</option><option>Voucher Busca Voos</option></select></div>
+      <label class="chk"><input type="checkbox" id="aceito" required><span>Li e aceito o <a href="#regulamento">regulamento</a>.</span></label>
+      <label class="chk"><input type="checkbox" id="vinculo"><span>Declaro que entendo que não tenho vínculo com a Busca Voos.</span></label>
+      <button class="btn" type="submit">Enviar cadastro</button>
+      <div class="resultado" id="res" role="status">
+        <h3>Recebemos seu cadastro!</h3>
+        <p>Nossa equipe vai analisar e enviar seu link e seu código.</p>
+        <div class="cod" id="cod">NOME00</div>
+        <div class="lk" id="lk"></div>
+        <span class="demo">Versão de teste: nada foi enviado</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="azul-bg" id="regulamento">
+  <div class="wrap">
+    <h2>Regulamento resumido</h2>
+    <p class="sub">Regras simples e claras.</p>
+    <ul class="reg">
+      <li>A bonificação é de R$ 250 por compra (uma bonificação por compra ou reserva, não por passageiro) de passagem aérea indicada por você. Quem paga é a Busca Voos do Brasil.</li>
+      <li>A indicação vale por 90 dias a partir do primeiro contato do cliente (vale o primeiro contato).</li>
+      <li>Vale somente para indicações feitas pelo seu link ou código pessoal.</li>
+      <li>O pagamento é feito logo depois que o cliente efetuar o pagamento da compra. O valor em euro é convertido pelo câmbio do dia do pagamento.</li>
+      <li>Compras canceladas ou reembolsadas não geram bonificação.</li>
+      <li>Não é permitido enviar mensagens em massa não solicitadas (spam) nem prometer preços em nome da agência.</li>
+      <li>Valores, prazos e regras podem ser alterados, com aviso prévio no programa.</li>
+    </ul>
+    <div class="destaque">
+      <h3>Você não é funcionário da Busca Voos</h3>
+      <p>O afiliado não tem vínculo empregatício, não é representante, não faz parte da equipe e não pode falar em nome da agência. Você apenas indica, como fazem os afiliados das grandes lojas online. Cotação, venda e atendimento são feitos pela nossa equipe.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>Preciso ter seguidores?</summary><p>Não. Não existe mínimo de seguidores. Você pode indicar para amigos, família e conhecidos.</p></details>
+    <details><summary>Quanto tempo para receber?</summary><p>Depois que a compra do seu indicado é confirmada, a bonificação é paga logo depois que o cliente efetuar o pagamento da compra.</p></details>
+    <details><summary>Posso indicar familiares?</summary><p>Sim. Familiares e amigos podem comprar pelo seu link, desde que usem a sua indicação na mensagem.</p></details>
+    <details><summary>E se o cliente cancelar?</summary><p>Se a compra for cancelada ou reembolsada, a bonificação daquela indicação não é paga.</p></details>
+    <details><summary>Posso receber em euro?</summary><p>Sim. Sim. Convertemos os R$ 250 pelo câmbio do dia do pagamento e enviamos em euros. O valor exato depende desse câmbio.</p></details>
+    <details><summary>Posso usar como desconto na minha passagem?</summary><p>Sim. Escolhendo o voucher, você recebe R$ 250 em crédito para abater passagens e viagens da Busca Voos.</p></details>
+    <details><summary>Preciso emitir nota?</summary><p>A Busca Voos informa no cadastro os dados necessários para o pagamento.</p></details>
+    <details><summary>Quantas indicações posso fazer?</summary><p>Quantas quiser. Não há limite de indicações, e cada compra confirmada gera uma bonificação.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Busca Voos Viagens</strong>
+    <a href="#regulamento">Regulamento completo</a>
+    <p style="margin-top:10px">Busca Voos do Brasil · Valores e regras podem mudar. Versão de teste, o cadastro ainda não está ativo.</p>
+  </div>
+</footer>
+
+<script>
+const fmt=n=>n.toLocaleString('pt-BR');
+const s=document.getElementById('slider');
+function calc(){const q=+s.value;document.getElementById('qtd').textContent=q;
+ document.getElementById('valorBRL').textContent='R$ '+fmt(q*250);
+ document.getElementById('valorEUR').textContent='≈ € '+fmt(Math.round(q*250/6.3))+' por mês (câmbio aproximado)';}
+s.addEventListener('input',calc);calc();
+const semAcento=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z]/g,'').toUpperCase();
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target;
+ const faltam=['nome','sobrenome','zap','email','pais','cidade'].filter(id=>!document.getElementById(id).value.trim());
+ if(faltam.length||!document.getElementById('aceito').checked){
+  alert('Preencha os campos obrigatórios e aceite o regulamento para testar o formulário.');return;}
+ const nome=semAcento(document.getElementById('nome').value)||'AMIGO';
+ const sobre=document.getElementById('nome').value.trim()+' '+document.getElementById('sobrenome').value.trim();
+ const cod=nome.slice(0,10)+(10+Math.floor(Math.random()*90));
+ document.getElementById('cod').textContent=cod;
+ const msg='Olá! Vim pela indicação de '+sobre+' ('+cod+') e quero uma cotação de passagem aérea com a Busca Voos Viagens.';
+ document.getElementById('lk').textContent='Link de teste: https://wa.me/351000000000?text='+encodeURIComponent(msg);
+ const r=document.getElementById('res');r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
